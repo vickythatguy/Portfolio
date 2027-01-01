@@ -1,9 +1,10 @@
-// A small side player. Sound only ever starts from a click: browsers block it otherwise.
+// A small side player. Jazz is on by default. Where the browser blocks sound on load,
+// it starts at the visitor's first click, tap or key. Pausing or closing keeps it off.
 {
   const src = document.currentScript.dataset.src || 'assets/audio/light-jazz.mp3';
   const store = {
-    get: k => { try { return sessionStorage.getItem(k); } catch { return null; } },
-    set: (k, v) => { try { sessionStorage.setItem(k, v); } catch { /* private mode */ } }
+    get: k => { try { return localStorage.getItem(k); } catch { return null; } },
+    set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* private mode */ } }
   };
   const box = document.createElement('aside');
   box.className = 'jazz';
@@ -24,7 +25,7 @@
     const on = !audio.paused, small = store.get('jazz-small') === '1' && !on;
     box.classList.toggle('on', on);
     box.classList.toggle('small', small);
-    text.textContent = on ? 'Pause the jazz' : small ? 'Jazz' : 'This page is nicer with jazz';
+    text.textContent = on ? 'Pause the jazz' : small ? 'Jazz' : 'Play the jazz';
     play.setAttribute('aria-label', on ? 'Pause the jazz' : 'Play light jazz');
   };
   const start = () => audio.play().then(() => store.set('jazz-on', '1')).catch(draw);
@@ -43,9 +44,14 @@
   audio.addEventListener('pause', draw);
   // Carry on from the same spot when moving between pages
   addEventListener('pagehide', () => store.set('jazz-at', audio.currentTime));
-  if (store.get('jazz-on') === '1') {
+  if (store.get('jazz-on') !== '0') {
     const at = Number(store.get('jazz-at')) || 0;
     audio.addEventListener('loadedmetadata', () => { audio.currentTime = at; }, { once: true });
+    const events = ['click', 'touchend', 'keydown'];
+    const first = e => { if (!box.contains(e.target) && store.get('jazz-on') !== '0') start(); };
+    const stop = () => events.forEach(n => removeEventListener(n, first));
+    events.forEach(n => addEventListener(n, first));
+    audio.addEventListener('playing', stop, { once: true });
     start();
   }
   draw();
