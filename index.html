@@ -37,7 +37,7 @@
       <h1>Vignesh<br><em>Subramaniam</em></h1>
       <p class="lede">I started in mechanical engineering and ended up in data. I build reporting, pipelines and AI agents that people rely on, in insurance and wealth. The domain changes. The curiosity doesn't.</p>
       <div class="links">
-        <a class="link" href="#projects">See my projects</a>
+        <a class="link" href="#work">See what I've built</a>
         <a class="link" href="https://linkedin.com/in/vignesh2912">LinkedIn ↗</a>
         <a class="link" href="https://github.com/vickythatguy">GitHub ↗</a>
         <a class="link" href="mailto:vignesh222022@gmail.com">Email</a>
@@ -50,13 +50,60 @@
 <section class="band" id="work">
   <div class="wrap">
     <div class="head">
-      <h2>What I'm <em>doing now</em></h2>
-      <p>At Canada Life I track pricing and the market across wealth and insurance, and automate the reporting around it.</p>
+      <h2>Things I've <em>built at work</em></h2>
+      <p>I turn market and pricing data at Canada Life into tools people use. About 250 executives, managers and staff work from the pricing dashboard.</p>
     </div>
-    <div class="figures">
-      <div class="figure"><b>250</b><p>people, roughly, use the pricing dashboard: executives, managers and other staff. It updates on a schedule, with checks after each step.</p></div>
-      <div class="figure"><b>4 → 1<small>days</small></b><p>to produce each monthly and quarterly wealth report.</p></div>
-      <div class="figure"><b>500+</b><p>advisor comments read and labelled by sentiment in every update, by an AI agent pipeline I built and spot-checked by hand.</p></div>
+
+    <article class="built">
+      <div>
+        <p class="small">Term life insurance</p>
+        <h3>Every competitor's rates, <em>on one screen</em></h3>
+        <p>A premium rate dashboard that compares competitors across product variants. I built all of it, from reading the database to publishing the dashboard.</p>
+        <ol class="steps"><li>Read the database</li><li>Clean the data</li><li>Run the ETL</li><li>Build the dashboard</li><li>Publish</li></ol>
+      </div>
+      <figure class="art">
+        <svg viewBox="0 0 480 300" role="img" aria-label="Illustration of premium lines for several insurers rising with age">
+          <g stroke="#3B3028"><path d="M40 40H460M40 95H460M40 150H460M40 205H460M40 260H460"/></g>
+          <g fill="none" stroke-width="2" stroke="#7D6A58"><path d="M40 246C180 240 310 205 460 72"/><path d="M40 238C190 234 330 190 460 112"/><path d="M40 252C200 248 340 228 460 148"/></g>
+          <path d="M40 249C190 244 325 214 460 128" fill="none" stroke="#D3A57C" stroke-width="5"/>
+          <path d="M318 30V260" stroke="#F3E9DA" stroke-dasharray="3 5"/><circle cx="318" cy="199" r="7" fill="#F3E9DA"/>
+          <g font-family="IBM Plex Mono, monospace" font-size="14" fill="#BFAF9C"><text x="40" y="26">Premium</text><text x="460" y="284" text-anchor="end">Age</text></g>
+        </svg>
+        <figcaption>Illustration, not real rates</figcaption>
+      </figure>
+    </article>
+
+    <article class="built flip">
+      <div>
+        <p class="small">AI agents, built with Claude</p>
+        <h3>A market newsletter that <em>drafts itself</em></h3>
+        <p>Every week, AI agents research competitors and the market, pick out the major news and draft it as an email newsletter for executives. It runs today, in beta testing.</p>
+        <ol class="steps"><li>Research</li><li>Collect the news</li><li>Draft</li><li>Email</li></ol>
+      </div>
+      <figure class="art">
+        <div class="letter" aria-hidden="true">
+          <b>The market <em>this week</em></b>
+          <span>Competitors</span><i></i><i style="width:82%"></i>
+          <span>Major news</span><i style="width:94%"></i><i style="width:60%"></i>
+        </div>
+        <figcaption>Illustration of the layout</figcaption>
+      </figure>
+    </article>
+
+    <div class="pair">
+      <article class="built">
+        <div class="days" role="img" aria-label="Four days before, one day now">
+          <span>Before</span><div><i></i><i></i><i></i><i></i></div>
+          <span>Now</span><div><i class="now"></i></div>
+        </div>
+        <h3>Four days of reporting, <em>done in one</em></h3>
+        <p>The monthly and quarterly wealth reports used to take 4 days each. I automated them, and now each one takes a day.</p>
+      </article>
+      <article class="built">
+        <div class="voices" aria-hidden="true"><span>Positive</span><span>Neutral</span><span>Negative</span></div>
+        <h3>500+ advisor comments, <em>read every update</em></h3>
+        <p>An AI agent pipeline reads what advisors write and labels the sentiment. I spot-checked its labels by hand.</p>
+      </article>
     </div>
   </div>
 </section>
@@ -149,5 +196,6 @@
     <a href="thedatabehind.html">The Data Behind It →</a>
   </div>
 </footer>
+<script src="assets/js/jazz.js"></script>
 </body>
 </html>
